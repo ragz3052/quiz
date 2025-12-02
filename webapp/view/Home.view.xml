@@ -1,0 +1,34 @@
+<mvc:View
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:layout="sap.ui.layout"
+    controllerName="quiz.controller.Home"
+>
+    <VBox
+        justifyContent="Center"
+        alignItems="Center"
+        class="gameContainer"
+    >
+        <Text
+            id="statusText"
+            text="Find the matching pairs!"
+            class="statusText"
+        />
+
+        <layout:Grid
+            id="gameBoard"
+            defaultSpan="L3 M4 S6"
+            class="gameBoard"
+        >
+            <layout:content />
+        </layout:Grid>
+
+        <Button
+            id="replayBtn"
+            text="Replay"
+            visible="false"
+            press="onReplay"
+            class="replayBtn"
+        />
+    </VBox>
+</mvc:View>

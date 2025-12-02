@@ -1,0 +1,56 @@
+.customTile {
+    width: 100px;
+    height: 120px;
+    perspective: 600px;
+    cursor: pointer;
+    position: relative;
+}
+
+.tile-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.customTile.flipped .tile-inner {
+    transform: rotateY(180deg);
+}
+
+.tile-front,
+.tile-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+}
+
+.tile-front {
+    background: #000000;
+    color: transparent;
+}
+
+.tile-back {
+    background: #ffffff;
+    transform: rotateY(180deg);
+    font-size: 32px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes cardShake {
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(-6px); }
+    40%  { transform: translateX(6px); }
+    60%  { transform: translateX(-4px); }
+    80%  { transform: translateX(4px); }
+    100% { transform: translateX(0); }
+}
+
+.vibrate .tile-inner {
+    animation: cardShake 0.35s ease;
+}
