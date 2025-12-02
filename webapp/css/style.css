@@ -28,8 +28,10 @@
 }
 
 .tile-front {
-    background: #000000;
+    background-image: url("../img/card1.jpg");
     color: transparent;
+    background-size: cover;
+    background-position: center;
 }
 
 .tile-back {
@@ -43,14 +45,39 @@
 }
 
 @keyframes cardShake {
-    0%   { transform: translateX(0); }
-    20%  { transform: translateX(-6px); }
-    40%  { transform: translateX(6px); }
-    60%  { transform: translateX(-4px); }
-    80%  { transform: translateX(4px); }
-    100% { transform: translateX(0); }
+    0% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-6px);
+    }
+
+    40% {
+        transform: translateX(6px);
+    }
+
+    60% {
+        transform: translateX(-4px);
+    }
+
+    80% {
+        transform: translateX(4px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
 }
 
 .vibrate .tile-inner {
     animation: cardShake 0.35s ease;
 }
+
+/* .tile-back {
+
+    background-size: cover;
+    background-position: center;
+    transform: rotateY(180deg);
+    font-size: 0;
+} */
